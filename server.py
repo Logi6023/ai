@@ -18,7 +18,8 @@ def chat():
         messages=[{"role": "user", "content": prompt}]
     )
 
-    reply = response.choices[0].message["content"]
+    reply = response.choices[0].message.content  # ✅ javítva
+
     return jsonify({"reply": reply})
 
 @app.route("/", methods=["GET"])
